@@ -1,0 +1,211 @@
+/* ==========================================================================
+   LetTheLightIn — Three-Layer Design Tokens (Primitive → Semantic → Component)
+   Supports Light Mode, Dark Mode, High Contrast, Text Scale & Density
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitives */
+  --p-white: #ffffff;
+  --p-gray-50: #f7f7f5;
+  --p-gray-100: #efefeb;
+  --p-gray-150: #e6e5e0;
+  --p-gray-200: #d8d6cf;
+  --p-gray-300: #bfbdb4;
+  --p-gray-400: #8e8b82;
+  --p-gray-500: #66645d;
+  --p-gray-600: #4c4a45;
+  --p-gray-700: #363532;
+  --p-gray-800: #222220;
+  --p-gray-900: #161614;
+  --p-gray-950: #0e0e0d;
+
+  --p-amber-100: #fef3c7;
+  --p-amber-200: #fde68a;
+  --p-amber-500: #c98212;
+  --p-amber-600: #a66408;
+  --p-amber-700: #854d0e;
+
+  --p-green-100: #dcfce7;
+  --p-green-700: #166534;
+  --p-yellow-100: #fef9c3;
+  --p-yellow-800: #854d0e;
+  --p-red-100: #fee2e2;
+  --p-red-700: #991b1b;
+  --p-blue-100: #dbeafe;
+  --p-blue-700: #1e40af;
+
+  /* Font families (1 primary sans + tabular-nums for prices/counts) */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Strict 3-step body type scale (+ display scale for hero/brand & compact table step) */
+  --scale-mult: 1;
+  --text-sm: calc(0.8125rem * var(--scale-mult));
+  --text-body: calc(0.9375rem * var(--scale-mult));
+  --text-heading: calc(1.25rem * var(--scale-mult));
+  --text-display: clamp(1.75rem, 3vw, 2.5rem);
+
+  /* Spacing & radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --pad-density: 1;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 220ms;
+
+  /* Layer 2: Semantic Tokens (Light Mode Default) */
+  --bg-page: var(--p-gray-50);
+  --bg-surface: var(--p-white);
+  --bg-subtle: var(--p-gray-100);
+  --bg-box: var(--p-gray-100);
+  --bg-box-hover: var(--p-gray-150);
+
+  --text-primary: var(--p-gray-900);
+  --text-secondary: var(--p-gray-600);
+  --text-muted: var(--p-gray-500);
+  --text-on-accent: var(--p-white);
+
+  --border-default: var(--p-gray-200);
+  --border-strong: var(--p-gray-300);
+  --border-dashed: var(--p-gray-400);
+
+  --accent: var(--p-amber-600);
+  --accent-hover: var(--p-amber-700);
+  --accent-soft: #f6eedb;
+  --accent-border: #d9a441;
+
+  --status-ok-bg: var(--p-green-100);
+  --status-ok-fg: var(--p-green-700);
+  --status-warn-bg: var(--p-yellow-100);
+  --status-warn-fg: var(--p-yellow-800);
+  --status-bad-bg: var(--p-red-100);
+  --status-bad-fg: var(--p-red-700);
+  --status-info-bg: var(--p-blue-100);
+  --status-info-fg: var(--p-blue-700);
+
+  /* Placeholder box light-mode simulation highlights (wireframe mode) */
+  --mode-off-bg: #24262b;
+  --mode-off-fg: #c9cbd1;
+  --mode-warm-bg: #f4dfaa;
+  --mode-warm-fg: #5c3a06;
+  --mode-neutral-bg: #f0eee8;
+  --mode-neutral-fg: #2b2926;
+  --mode-bright-bg: #e8f1fb;
+  --mode-bright-fg: #1b3859;
+
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.18);
+  --shadow-header: 0 1px 0 var(--border-default);
+
+  /* Layer 3: Component Tokens */
+  --header-height: 64px;
+  --sidebar-width: 248px;
+  --container-max: 1380px;
+  --btn-bg: var(--accent);
+  --btn-fg: var(--text-on-accent);
+  --focus-ring: 2px solid var(--accent);
+}
+
+/* Dark Mode Semantic Overrides */
+[data-theme="dark"] {
+  --bg-page: var(--p-gray-950);
+  --bg-surface: var(--p-gray-900);
+  --bg-subtle: var(--p-gray-800);
+  --bg-box: #1c1c1a;
+  --bg-box-hover: #252522;
+
+  --text-primary: #f2f1ed;
+  --text-secondary: #b9b7ae;
+  --text-muted: #939087;
+  --text-on-accent: #14120c;
+
+  --border-default: #2c2c29;
+  --border-strong: #42413c;
+  --border-dashed: #5a5850;
+
+  --accent: #e5a93c;
+  --accent-hover: #f0bc5c;
+  --accent-soft: #2e2514;
+  --accent-border: #b88424;
+
+  --status-ok-bg: #132a1c;
+  --status-ok-fg: #86efac;
+  --status-warn-bg: #2f2610;
+  --status-warn-fg: #fde047;
+  --status-bad-bg: #321616;
+  --status-bad-fg: #fca5a5;
+  --status-info-bg: #14223a;
+  --status-info-fg: #93c5fd;
+
+  --mode-off-bg: #121316;
+  --mode-off-fg: #8d9098;
+  --mode-warm-bg: #3a2d15;
+  --mode-warm-fg: #f8d483;
+  --mode-neutral-bg: #2e2d29;
+  --mode-neutral-fg: #eceae3;
+  --mode-bright-bg: #1f2e3f;
+  --mode-bright-fg: #b9d7f7;
+
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Monochrome Wireframe Accent Option (Settings -> Accent Style) */
+[data-accent="mono"] {
+  --accent: #222220;
+  --accent-hover: #000000;
+  --accent-soft: #e6e5e0;
+  --accent-border: #4c4a45;
+  --text-on-accent: #ffffff;
+}
+[data-theme="dark"][data-accent="mono"] {
+  --accent: #f2f1ed;
+  --accent-hover: #ffffff;
+  --accent-soft: #2c2c29;
+  --accent-border: #8e8b82;
+  --text-on-accent: #121210;
+}
+
+/* Text Size Option */
+[data-text-scale="small"] { --scale-mult: 0.92; }
+[data-text-scale="default"] { --scale-mult: 1; }
+[data-text-scale="large"] { --scale-mult: 1.12; }
+
+/* Density Option */
+[data-density="compact"] { --pad-density: 0.72; }
+[data-density="comfortable"] { --pad-density: 1; }
+
+/* High Contrast Option */
+[data-contrast="high"] {
+  --border-default: var(--text-primary);
+  --border-strong: var(--text-primary);
+  --border-dashed: var(--text-primary);
+}
+
+/* Reduced Motion (OS preference + explicit Settings toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
